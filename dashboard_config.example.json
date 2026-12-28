@@ -1,0 +1,8 @@
+{
+  "track_labels": {"main": "Job search", "summer": "Summer"},
+  "weekly_goal": 5,
+  "followup_days": {"main": 14, "summer": 42},
+  "waiting_followup_days": 7,
+  "max_age_days": {"main": 30, "summer": 90},
+  "visa_flag_for": []
+}

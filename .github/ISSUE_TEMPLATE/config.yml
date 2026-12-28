@@ -1,0 +1,9 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Filing from your personal copy? Read this first
+    url: https://github.com/joby8/Jobsearch_share2/blob/main/SETUP.md#2-get-your-own-private-copy
+    about: >-
+      The gh CLI in a clone may target THIS public repo by default. Personal
+      application tracking, evaluations, and incident logs belong in your own
+      private repo — run `gh repo set-default <you>/<your-private-repo>`
+      there to keep your automation pointed home.

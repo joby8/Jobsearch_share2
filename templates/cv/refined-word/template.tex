@@ -1,0 +1,201 @@
+%% CV template: refined-word
+%% Left date/location column, all-caps section headings with rules, a
+%% first-person "HOW I CAN HELP" profile at the top, optional photo top right.
+%% Lato body + Raleway SemiBold headings (bundled in fonts/).
+%%
+%% COMPILE WITH XELATEX:
+%%   xelatex -interaction=nonstopmode <file>.tex
+%%
+%% Fonts: the two \fontspec Path values below point at fonts/ inside this
+%% template folder. When drafting into cv/, either copy this folder's fonts/
+%% next to the output file, or point the paths at the repo's shared copies:
+%%   ../cover_letters/OpenFonts/fonts/lato/  and  ../cover_letters/OpenFonts/fonts/raleway/
+%%
+%% Photo: drop photo.jpg beside the .tex file. If it is absent the header
+%% renders full width without it, so the template compiles either way.
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=1.4cm,bottom=1.3cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={[YOUR_NAME]}, pdfauthor={[YOUR_NAME]}}
+
+% ---- Fonts ----
+\setmainfont[Path = fonts/lato/,
+  BoldFont = Lato-Bol.ttf, ItalicFont = Lato-RegIta.ttf, BoldItalicFont = Lato-BolIta.ttf]{Lato-Reg.ttf}
+\newfontfamily\headingfont[Path = fonts/raleway/,
+  BoldFont = Raleway-Bold.otf]{Raleway-SemiBold.otf}
+\newfontfamily\namefont[Path = fonts/raleway/]{Raleway-SemiBold.otf}
+\newfontfamily\datefont[Path = fonts/lato/]{Lato-Reg.ttf}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{5A5F66}
+\definecolor{rule}{HTML}{B8BDC4}
+% \MakeUppercase in the \section format uppercases its whole argument, colour
+% names included, so `rule` arrives as `RULE`. Define the uppercase spellings
+% too rather than dropping the rule or the uppercasing.
+\definecolor{RULE}{HTML}{B8BDC4}
+\definecolor{MUTED}{HTML}{5A5F66}
+\color{ink}
+
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+% Ragged right, no hyphenation: matches a Word-style CV, and keeps the PDF text
+% layer clean - justified lines drop the space at a break (an ATS then reads
+% "andPython" as one token) and hyphenation splits keywords across lines.
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
+% ---- Section headings: all caps, letterspaced, thin rule underneath ----
+\titleformat{\section}
+  {\headingfont\fontsize{10.5}{12}\selectfont\addfontfeature{LetterSpace=8.0}\MakeUppercase}
+  {}{0em}{}[\vspace{-6pt}{\color{rule}\rule{\textwidth}{0.5pt}}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+% ---- Entry macro: narrow date/location column left, content right ----
+\newlength{\datecol}\setlength{\datecol}{2.75cm}
+\newcommand{\entry}[2]{%
+  \begin{minipage}[t]{\datecol}\raggedright\datefont\fontsize{8.8}{11}\selectfont\color{muted}#1\end{minipage}%
+  \hspace{0.35cm}%
+  \begin{minipage}[t]{\dimexpr\textwidth-\datecol-0.35cm\relax}\raggedright #2\end{minipage}%
+  \par\vspace{5pt}}
+
+% Non-breaking spaces around the separator: a line break there collapses the
+% space in the text layer ("Data Engineer| Acme").
+\newcommand{\role}[2]{{\headingfont\fontsize{10.5}{12.5}\selectfont #1}~{\color{muted}\textbar}\nobreak\hspace{0.32em}{\fontsize{10}{12}\selectfont #2}\par\vspace{2pt}}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=1pt, itemsep=1.5pt, parsep=0pt, label={\color{muted}\textbullet}}
+
+\begin{document}
+\fontsize{10}{13}\selectfont
+
+% ============================ HEADER ============================
+% Photo is optional: \IfFileExists keeps the template compiling without it.
+\IfFileExists{photo.jpg}{\newcommand{\headerwidth}{\dimexpr\textwidth-3.6cm\relax}}{\newcommand{\headerwidth}{\textwidth}}
+\begin{minipage}[c]{\headerwidth}
+  {\namefont\fontsize{23}{26}\selectfont [YOUR_NAME]}\par
+  \vspace{5pt}
+  {\fontsize{9.6}{13}\selectfont
+  \href{mailto:[YOUR_EMAIL]}{[YOUR_EMAIL]} \textperiodcentered\ [YOUR_PHONE] \textperiodcentered\ [YOUR_ADDRESS]\par
+  \href{[YOUR_LINKEDIN_URL]}{LinkedIn} \textperiodcentered\ \href{[YOUR_GITHUB_URL]}{GitHub: [YOUR_GITHUB_HANDLE]}\par}
+\end{minipage}%
+\IfFileExists{photo.jpg}{\hfill\begin{minipage}[c]{3.3cm}\raggedleft\includegraphics[height=3.2cm]{photo.jpg}\end{minipage}}{}
+
+\vspace{10pt}
+
+% ============================= PROFILE ==========================
+% 3-5 lines, first person, rewritten for every application: what this
+% candidate would contribute to THIS role, in the ad's own vocabulary.
+% Never state weekly hours or availability here - that belongs in the
+% cover letter. Close with a sentence naming the company and why it is
+% the place to do this work.
+\section{Profile}
+[YOUR_PROFILE_STATEMENT ... [COMPANY] is where I want to do it, because [specific, researched reason].]
+
+% ============================ EDUCATION =========================
+% Education before Work experience while still a student; swap after the
+% first post-graduation job. Reverse chronological within each section.
+\section{Education}
+
+\entry{[MM/YYYY] - [MM/YYYY]\\ [CITY, COUNTRY]}{%
+  \role{[DEGREE]}{[INSTITUTION]}
+  [In progress, expected [MONTH YEAR]. Relevant courses / thesis / grade.]}
+
+\entry{[MM/YYYY] - [MM/YYYY]\\ [CITY, COUNTRY]}{%
+  \role{[DEGREE]}{[INSTITUTION]}
+  [Grade, credits, focus areas.]\par
+  \vspace{2pt}
+  [Thesis: title and one-line description.]}
+
+% An exchange / Erasmus semester gets its OWN entry, never a half-sentence
+% tacked onto the home degree. It is where the international-teamwork and
+% non-core coursework evidence lives, and recruiters read it.
+\entry{[MM/YYYY] - [MM/YYYY]\\ [CITY, COUNTRY]}{%
+  \role{[Erasmus Semester Abroad]}{[INSTITUTION]}
+  \begin{itemize}
+    \item {[Studied in international teams, in English. Programming coursework in [LANGUAGE].]}
+    \item {[Courses outside the core discipline: project management, soft skills, etc.]}
+  \end{itemize}}
+
+% ========================= WORK EXPERIENCE ======================
+% Paid roles only. Volunteer and charity work goes in Spare Time, as its
+% first bullet - it reads as personality there and as a gap here.
+\section{Work Experience}
+
+\entry{[MM/YYYY] - [MM/YYYY]\\ [CITY, COUNTRY]}{%
+  \role{[JOB TITLE]}{[EMPLOYER]}
+  \begin{itemize}
+    % A bullet whose text starts with "[" must be braced: unbraced, LaTeX reads
+    % [text] as \item's optional label and renders it off the left page edge.
+    \item {[Action verb + task + skill applied + result.]}
+    \item {[Second achievement, with a number where one exists.]}
+    \item {[Third achievement.]}
+  \end{itemize}}
+
+\entry{[MM/YYYY] - [MM/YYYY]\\ [CITY, COUNTRY]}{%
+  \role{[JOB TITLE]}{[EMPLOYER]}
+  \begin{itemize}
+    \item {[Achievement.]}
+    \item {[Achievement.]}
+  \end{itemize}}
+
+% ========================== COMPUTER SKILLS =====================
+\section{Computer Skills}
+\begin{itemize}
+  \item \textbf{Programming languages}: [LIST]
+  \item \textbf{[CATEGORY]}: [LIST]
+  \item \textbf{Modelling / simulation}: [LIST]
+  \item \textbf{Ways of working}: [LIST]
+\end{itemize}
+
+% =========================== SOFT SKILLS ========================
+% 4 bullets, bold label + evidence. Every claim points at a real place it
+% was demonstrated; never a bare adjective list. International teamwork
+% goes first when the candidate has cross-border experience.
+\section{Soft Skills}
+\begin{itemize}
+  \item \textbf{International teams}: [countries worked/studied in, working language].
+  \item \textbf{Project management}: [coursework grade or self-run project, start to handover].
+  \item \textbf{Documentation and knowledge transfer}: [what others picked up and continued].
+  \item \textbf{[Ramp-up / independence / structure]}: [evidence, ideally quoted from a reference].
+\end{itemize}
+
+% ============================= LANGUAGES ========================
+% Levels in words, never CEFR codes. Always list the local language of the
+% market being applied in, marked as being learned if that is the case.
+\section{Languages}
+[LANGUAGE] --- [LEVEL] \quad\textbullet\quad [LANGUAGE] --- [LEVEL] \quad\textbullet\quad [LANGUAGE] --- [LEVEL]
+
+% ============================= SPARE TIME =======================
+% 3-4 bullets, each with a memorable detail; not filler. Volunteer and
+% charity work leads, so it gets read.
+\section{Spare Time}
+\begin{itemize}
+  \item \textbf{[VOLUNTEER ORGANISATION]}: [what was built or taught, where, year, and what became of it].
+  \item \textbf{[INTEREST]}: [detail that says something about how you work].
+  \item \textbf{[INTEREST]}: [detail].
+  \item \textbf{[INTEREST]}: [detail].
+\end{itemize}
+
+% ============================= REFERENCES =======================
+% Name the referees by default. Compact one-liners: name, title, institution,
+% email, phone. Cut the least relevant one first if the CV will not hold two
+% pages. Fall back to the "available on request" line only when space forces it.
+\section{References}
+\begin{itemize}
+  \item \textbf{[NAME]}, [title], [institution] \textperiodcentered\ \href{mailto:[EMAIL]}{[EMAIL]} \textperiodcentered\ [PHONE]
+  \item \textbf{[NAME]}, [title], [institution] \textperiodcentered\ \href{mailto:[EMAIL]}{[EMAIL]} \textperiodcentered\ [PHONE]
+  \item \textbf{[NAME]}, [title], [institution] \textperiodcentered\ \href{mailto:[EMAIL]}{[EMAIL]}
+\end{itemize}
+Written certificates available on request. [When the ad asks for transcripts: say they are enclosed.]
+
+\end{document}

@@ -1,0 +1,12 @@
+# Upstream commits this copy has consciously decided never to port.
+# tools/upstream_triage.py skips anything listed here so it stops re-surfacing
+# in the weekly Upstream watch report. One SHA per line (short or full); text
+# after # is a note.
+#
+# Only for commits you've reviewed and rejected on purpose. Commits you DO
+# port drop off automatically once cherry-picked (patch-id match), so they
+# never need an entry here. Likewise commits that only touch files your copy
+# removed are auto-skipped - you don't need to list those either.
+#
+# This ships empty. Populate it in your own copy, e.g.:
+#   cffacfd   # Danish demo portals - removed on purpose

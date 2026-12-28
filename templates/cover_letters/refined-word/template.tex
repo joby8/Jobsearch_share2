@@ -1,0 +1,95 @@
+%% Cover letter template: refined-word
+%% Matches the refined-word CV template: same Lato body / Raleway SemiBold headings,
+%% same colours, same ragged-right setting, same left-aligned header with a rule.
+%% Standalone - does not use cover.cls.
+%%
+%% COMPILE WITH XELATEX:
+%%   xelatex -interaction=nonstopmode <file>.tex
+%%
+%% Fonts: the \fontspec Path values below point at fonts/ inside this template
+%% folder. When drafting into cover_letters/, point them at OpenFonts/fonts/lato/
+%% and OpenFonts/fonts/raleway/ (the copies that already live there).
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,top=1.6cm,bottom=1.5cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={[YOUR_NAME] - Cover letter}, pdfauthor={[YOUR_NAME]}}
+
+% ---- Fonts: identical to the CV template ----
+\setmainfont[Path = fonts/lato/,
+  BoldFont = Lato-Bol.ttf, ItalicFont = Lato-RegIta.ttf, BoldItalicFont = Lato-BolIta.ttf]{Lato-Reg.ttf}
+\newfontfamily\headingfont[Path = fonts/raleway/,
+  BoldFont = Raleway-Bold.otf]{Raleway-SemiBold.otf}
+\newfontfamily\namefont[Path = fonts/raleway/]{Raleway-SemiBold.otf}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{5A5F66}
+\definecolor{rule}{HTML}{B8BDC4}
+\color{ink}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+
+% Ragged right, no hyphenation - same reasoning as the CV: justified lines drop
+% the inter-word space at a line break in the PDF text layer.
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
+\setlist[itemize]{leftmargin=1.1em, topsep=2pt, itemsep=3pt, parsep=0pt, label={\color{muted}\textbullet}}
+
+\begin{document}
+\fontsize{10.5}{14}\selectfont
+
+% ============================ HEADER (matches the CV) ============================
+{\namefont\fontsize{23}{26}\selectfont [YOUR_NAME]}\par
+\vspace{5pt}
+{\fontsize{9.6}{13}\selectfont
+\href{mailto:[YOUR_EMAIL]}{[YOUR_EMAIL]} \textperiodcentered\ [YOUR_PHONE] \textperiodcentered\ [YOUR_ADDRESS]\par
+\href{[YOUR_LINKEDIN_URL]}{LinkedIn} \textperiodcentered\ \href{[YOUR_GITHUB_URL]}{GitHub: [YOUR_GITHUB_HANDLE]}\par}
+\vspace{6pt}
+{\color{rule}\rule{\textwidth}{0.5pt}}
+\vspace{2pt}
+
+{\fontsize{9.6}{13}\selectfont\color{muted} [YOUR_CITY], \today \hfill [COMPANY], [COMPANY_LOCATION] \textperiodcentered\ [ROLE_TITLE]\par}
+
+\vspace{10pt}
+
+% ============================ LETTER BODY ============================
+% Four blocks, in this order. The block names are never printed:
+%   1 heading - applicant type + the competence this ad asks for, in its words
+%   2 motivation - one specific, researched reason for THIS company (swap test)
+%   3 match - the largest block, each claim proved with a concrete example
+%   4 closing - how others perceive you, availability, hand the next move over
+% One full page. Never promise a follow-up call.
+
+Dear [SALUTATION],
+
+{\headingfont\fontsize{11}{14}\selectfont [HEADLINE: one sentence, applicant type plus the ad's key competence.]\par}
+
+[MOTIVATION: one specific, verified reason for applying to this company. It must fail the swap test - if the sentence would work for any other employer, it is not a reason.]
+
+[MATCH INTRO: one line naming the thread that runs through the evidence below.]
+
+\begin{itemize}
+  \item \textbf{[Posting's own term]:} [first-person evidence, with the outcome where one exists].
+  \item \textbf{[Posting's own term]:} [evidence].
+  \item \textbf{[Posting's own term]:} [evidence].
+  \item \textbf{[Posting's own term]:} [evidence].
+\end{itemize}
+
+[GAPS: name any genuine gap plainly in one or two sentences, then bridge it with evidence of learning a comparable thing fast. Omission reads as hiding once an interviewer asks.]
+
+[CLOSING: how colleagues describe you, the hours and start date you can offer, then hand the next move to the company.]
+
+\vspace{14pt}
+Kind regards,\\[18pt]
+{\headingfont\fontsize{11}{14}\selectfont [YOUR_NAME]}
+
+\end{document}
